@@ -3,7 +3,7 @@
 import math, os
 from PIL import Image, ImageDraw, ImageFont
 
-W, H = 1024, 1600
+W, H = 1024, 1024
 INK = (18, 24, 34); PAPER = (247, 243, 234); NAVY = (13, 27, 46)
 RED = (178, 34, 44); TEAL = (0, 105, 110); AMBER = (217, 145, 32)
 CREAM = (255, 251, 240); GREY = (92, 100, 112); LINE = (205, 198, 182)
@@ -137,27 +137,28 @@ def scene(x, y, w, h, kind, sky, ground):
         for i in range(3):
             d.rectangle([x + 10, y + 10 + i * h * 0.14, x + w * 0.3, y + 16 + i * h * 0.14], fill=RED)
     elif kind == "crowd":
+        rr = max(4, h * 0.11)
         for r in range(3):
             for i in range(7):
                 px = x + 16 + i * (w - 32) / 6 + (r % 2) * 8
-                py = y + h * (0.34 + r * 0.17)
-                d.ellipse([px - 8, py - 8, px + 8, py + 8], fill=(238, 198, 168), outline=INK)
-                d.rectangle([px - 9, py + 8, px + 9, py + 24], fill=[TEAL, NAVY, RED, AMBER][(i + r) % 4])
-        d.rectangle([x + w * 0.36, y + 8, x + w * 0.64, y + h * 0.24], fill=(255, 255, 255), outline=INK, width=2)
-        d.line([cx, y + h * 0.24, cx, y + h * 0.4], fill=INK, width=3)
+                py = y + h * (0.42 + r * 0.2)
+                d.ellipse([px - rr, py - rr, px + rr, py + rr], fill=(238, 198, 168), outline=INK)
+                d.rectangle([px - rr, py + rr, px + rr, py + rr * 2.2], fill=[TEAL, NAVY, RED, AMBER][(i + r) % 4])
+        d.rectangle([x + w * 0.36, y + 4, x + w * 0.64, y + h * 0.26], fill=(255, 255, 255), outline=INK, width=2)
+        d.line([cx, y + h * 0.26, cx, y + h * 0.42], fill=INK, width=3)
 
 HEROES = [
  (1, "city", (24, 34, 58), (52, 58, 72), "UKRAINE · WAR",
   "Russian barrage hits Kyiv and Kaniv overnight",
-  "123 drones, 25 cruise missiles; 4 killed. Dam hit: CLAIM.",
+  "123 drones, 25 missiles; 4 killed.",
   "WHY: grid strikes force all-day power cuts across Ukraine.", "CONFIRMED"),
  (2, "ballot", (186, 220, 232), (120, 160, 110), "GAMBIA · ELECTION",
   "Gambia votes as Barrow seeks a third term",
-  "1.15M voters, 7 candidates, marble voting.",
+  "1.15M voters, 7 candidates, marbles.",
   "WHY: test of democratic rotation in West Africa.", "CONFIRMED"),
  (3, "court", (214, 226, 238), (150, 148, 138), "USA · MILITARY JUSTICE",
   "Fort Hood firing squad set for 1pm CST",
-  "Hasan scheduled; first since 1961. 2009: 13 killed.",
+  "First since 1961; 2009: 13 killed.",
   "WHY: scheduled only — not yet carried out at press time.", "SCHEDULED"),
 ]
 CARDS = [
@@ -190,7 +191,7 @@ CARDS = [
   "Appointment reported Saturday.", "REPORTED"),
  (13, "crowd", (214, 228, 214), (120, 140, 120), "LEBANON · POLITICS",
   "Hezbollah's Qassem launches protest campaign",
-  "Mobilisation announced Saturday.", "REPORTED"),
+  "Mobilisation announced.", "REPORTED"),
 ]
 ALSO = [
  (14, "Ukraine: all-day power cuts after grid strikes", "CONFIRMED"),
@@ -227,56 +228,53 @@ PINS = {1: (30.5, 50.4), 2: (-16.5, 14.5), 3: (-97.7, 31.1), 4: (43.5, 21.5),
         13: (35.5, 33.9)}
 
 # ---- masthead ----
-d.rectangle([0, 0, W, 148], fill=NAVY)
-d.rectangle([0, 148, W, 154], fill=AMBER)
-text(28, 16, "WORLD NEWS · ONE DAY, EVERY CLAIM LABELLED", F(SANS, 17), (255, 214, 110))
-text(26, 42, "Saturday 5 December 2026", F(SERIF, 56), (255, 255, 255))
-text(28, 112, "36 numbered stories · 13 pictured · status on every item", F(REG, 18), (196, 212, 232))
-d.rounded_rectangle([856, 22, 996, 126], 10, outline=AMBER, width=3)
-text(926, 34, "36", F(SERIF, 44), (255, 255, 255), "ma")
-text(926, 88, "STORIES", F(SANS, 17), (255, 214, 110), "ma")
-text(926, 108, "13 pictured", F(REG, 14), (196, 212, 232), "ma")
+d.rectangle([0, 0, W, 92], fill=NAVY)
+d.rectangle([0, 92, W, 96], fill=AMBER)
+text(24, 8, "WORLD NEWS · ONE DAY, EVERY CLAIM LABELLED · 36 STORIES · 13 PICTURED", F(SANS, 14), (255, 214, 110))
+text(22, 28, "Saturday 5 December 2026", F(SERIF, 44), (255, 255, 255))
+d.rounded_rectangle([884, 10, 1000, 82], 10, outline=AMBER, width=3)
+text(942, 16, "36", F(SERIF, 34), (255, 255, 255), "ma")
+text(942, 56, "STORIES", F(SANS, 14), (255, 214, 110), "ma")
 # ---- ticker ----
-d.rectangle([0, 154, W, 188], fill=RED)
-text(16, 160, "KYIV BARRAGE  |  GAMBIA VOTES  |  FORT HOOD 1PM CST  |  F-16 DOWN OFF OMAN  |  BTC BELOW $50K  |  DOHA FORUM",
-     F(SANS, 16), (255, 255, 255))
+d.rectangle([0, 96, W, 120], fill=RED)
+text(16, 100, "KYIV BARRAGE  |  GAMBIA VOTES  |  FORT HOOD 1PM CST  |  F-16 DOWN OFF OMAN  |  BTC BELOW $50K  |  DOHA FORUM",
+     F(SANS, 15), (255, 255, 255))
 # ---- KPI strip ----
 kw = (W - 32 - 6 * 8) / 7
 for i, (big, small) in enumerate(KPIS):
     x = 16 + i * (kw + 8)
-    d.rounded_rectangle([x, 198, x + kw, 272], 8, fill=CREAM, outline=LINE, width=2)
-    text(x + kw / 2, 206, big, F(SERIF, 27), RED if i % 2 else NAVY, "ma")
-    block(x + 6, 240, small, F(REG, 12), kw - 12, GREY, 14, 2)
+    d.rounded_rectangle([x, 126, x + kw, 172], 8, fill=CREAM, outline=LINE, width=2)
+    text(x + kw / 2, 129, big, F(SERIF, 21), RED if i % 2 else NAVY, "ma")
+    block(x + 6, 153, small, F(REG, 10), kw - 12, GREY, 11, 2)
 # ---- heroes ----
-hy, hh, hw = 284, 312, (W - 32 - 2 * 12) / 3
+hy, hh, hw = 178, 178, (W - 32 - 2 * 12) / 3
 for i, (n, kind, sky, gnd, kick, head, deck, why, st) in enumerate(HEROES):
     x = 16 + i * (hw + 12)
     d.rounded_rectangle([x, hy, x + hw, hy + hh], 10, fill=CREAM, outline=LINE, width=2)
-    scene(x + 8, hy + 8, hw - 16, 124, kind, sky, gnd)
-    badge(x + 14, hy + 14, n)
-    text(x + 12, hy + 140, kick, F(SANS, 13), TEAL)
-    yy = block(x + 12, hy + 160, head, F(SERIF, 23), hw - 24, INK, 27, 3)
-    yy = block(x + 12, yy + 2, deck, F(REG, 15), hw - 24, (52, 58, 70), 19, 3)
-    block(x + 12, hy + hh - 52, why, F(SANS, 13), hw - 24, NAVY, 16, 2)
-    pill(x + hw - 12 - (d.textlength(st, font=F(SANS, 11)) + 14), hy + hh - 26, st, STATUS[st])
+    scene(x + 7, hy + 7, hw - 14, 68, kind, sky, gnd)
+    badge(x + 12, hy + 12, n)
+    pill(x + hw - 12 - (d.textlength(st, font=F(SANS, 11)) + 14), hy + 12, st, STATUS[st])
+    text(x + 11, hy + 79, kick, F(SANS, 11), TEAL)
+    yy = block(x + 11, hy + 93, head, F(SERIF, 19), hw - 22, INK, 22, 2)
+    yy = block(x + 11, yy + 1, deck, F(REG, 12.5), hw - 22, (52, 58, 70), 15, 2)
+    block(x + 11, hy + hh - 28, why, F(SANS, 11), hw - 22, NAVY, 13, 2)
 # ---- cards 2 cols x 5 rows ----
-cy0, chh, cw = 608, 90, (W - 32 - 12) / 2
+cy0, chh, cw = 362, 134, (W - 32 - 4 * 8) / 5
 for i, (n, kind, sky, gnd, kick, head, deck, st) in enumerate(CARDS):
-    x = 16 + (i % 2) * (cw + 12); y = cy0 + (i // 2) * (chh + 8)
+    x = 16 + (i % 5) * (cw + 8); y = cy0 + (i // 5) * (chh + 6)
     d.rounded_rectangle([x, y, x + cw, y + chh], 8, fill=(255, 255, 255), outline=LINE, width=2)
-    scene(x + 6, y + 6, 128, chh - 12, kind, sky, gnd)
-    badge(x + 10, y + 10, n, TEAL)
-    tx = x + 144
-    text(tx, y + 7, kick, F(SANS, 12), TEAL)
-    yy = block(tx, y + 24, head, F(SANS, 18), cw - 156, INK, 21, 2)
-    block(tx, yy + 1, deck, F(REG, 14), cw - 156, (52, 58, 70), 17, 2)
-    pill(x + cw - 10 - (d.textlength(st, font=F(SANS, 11)) + 14), y + chh - 25, st, STATUS[st])
+    scene(x + 5, y + 5, cw - 10, 46, kind, sky, gnd)
+    badge(x + 9, y + 9, n, TEAL)
+    pill(x + cw - 8 - (d.textlength(st, font=F(SANS, 11)) + 14), y + 9, st, STATUS[st])
+    text(x + 9, y + 55, kick, F(SANS, 9.5), TEAL)
+    yy = block(x + 9, y + 67, head, F(SANS, 13.5), cw - 18, INK, 16, 3)
+    block(x + 9, yy + 1, deck, F(REG, 11), cw - 18, (52, 58, 70), 13, 2)
 
 # ---- map + ALSO ----
-my = 1106
-d.rounded_rectangle([16, my, 516, my + 348], 10, fill=(16, 42, 66))
-text(30, my + 10, "WHERE IT HAPPENED — pins match story numbers", F(SANS, 14), (255, 214, 110))
-MX, MY, MW, MH = 26, my + 40, 480, 296
+my = 642
+d.rounded_rectangle([16, my, 516, my + 292], 10, fill=(16, 42, 66))
+text(28, my + 8, "WHERE IT HAPPENED — pins match story numbers", F(SANS, 13), (255, 214, 110))
+MX, MY, MW, MH = 26, my + 32, 480, 252
 def proj(lon, lat):
     return (MX + (lon + 180) / 360 * MW, MY + (82 - lat) / 140 * MH)
 LAND = [
@@ -315,27 +313,27 @@ for n, (lon, lat) in PINS.items():
     text(px, py - 8, str(n), F(SANS, 12), (255, 255, 255), "ma")
 # ALSO panel (light, right)
 ax = 528
-d.rounded_rectangle([ax, my, W - 16, my + 348], 10, fill=CREAM, outline=LINE, width=2)
-text(ax + 14, my + 10, "ALSO TODAY — numbered, status at right", F(SANS, 15), NAVY)
-ay = my + 38
+d.rounded_rectangle([ax, my, W - 16, my + 292], 10, fill=CREAM, outline=LINE, width=2)
+text(ax + 13, my + 7, "ALSO TODAY — numbered, status at right", F(SANS, 14), NAVY)
+ay = my + 28
 for n, s, st in ALSO:
-    text(ax + 14, ay, str(n), F(SANS, 13), RED)
-    text(ax + 44, ay, s, F(REG, 13.5), INK)
-    text(W - 30, ay, st, F(SANS, 10), STATUS[st], "ra")
-    ay += 13.4
+    text(ax + 13, ay, str(n), F(SANS, 11.5), RED)
+    text(ax + 40, ay, s, F(REG, 11.5), INK)
+    text(W - 28, ay, st, F(SANS, 9), STATUS[st], "ra")
+    ay += 11.4
 # ---- DATE CHECK ----
-dy = my + 360
-d.rounded_rectangle([16, dy, W - 16, dy + 66], 10, fill=(255, 248, 220), outline=AMBER, width=3)
-text(30, dy + 8, "DATE CHECK — deliberately NOT leads today:", F(SANS, 16), RED)
-text(30, dy + 32, "Bolton 6-month sentence, US jobs -6,000 (Nov) and Tunisia migrants 23 dead are 4 December finals, left out of today's leads.",
-     F(REG, 15), INK)
+dy = my + 298
+d.rounded_rectangle([16, dy, W - 16, dy + 42], 10, fill=(255, 248, 220), outline=AMBER, width=3)
+text(28, dy + 5, "DATE CHECK — deliberately NOT leads today:", F(SANS, 14), RED)
+text(28, dy + 23, "Bolton 6-month sentence, US jobs -6,000 (Nov), Tunisia migrants 23 dead = 4 December finals, left out of today's leads.",
+     F(REG, 13), INK)
 # ---- footer ----
-fy = dy + 78
+fy = dy + 48
 d.rectangle([0, fy, W, H], fill=NAVY)
-text(28, fy + 12, "HOW TO READ:  CONFIRMED = verified  ·  REPORTED = single-source/wire  ·  CLAIM = disputed  ·  SCHEDULED = set, not done",
-     F(SANS, 14), (255, 214, 110))
-text(28, fy + 38, "Sources: wire reports and two-source cross-checks for Saturday 5 December 2026. Numbers as reported; ranges kept as ranges.",
-     F(REG, 14), (196, 212, 232))
+text(24, fy + 5, "HOW TO READ:  CONFIRMED = verified  ·  REPORTED = single-source/wire  ·  CLAIM = disputed  ·  SCHEDULED = set, not done",
+     F(SANS, 12.5), (255, 214, 110))
+text(24, fy + 21, "Sources: wire reports and two-source cross-checks for Saturday 5 December 2026. Numbers as reported; ranges kept as ranges.",
+     F(REG, 12), (196, 212, 232))
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
 img.save(out)
 print("wrote", out, img.size)
